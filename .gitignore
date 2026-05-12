@@ -1,0 +1,49 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Environments
+.env
+.env.*
+.venv/
+venv/
+venv.bak/
+
+# Editor directories and files
+.vscode/
+.idea/
+*.sublime-workspace
+*.sublime-project
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Test / coverage
+htmlcov/
+.coverage
+.pytest_cache/
+
+# Logs
+*.log
+logs/
+
+# Build
+dist/
+build/
+
+# Model checkpoints and large artifacts
+checkpoints/**/pytorch_model.bin
+checkpoints/**/pytorch_model.safetensors
+*.safetensors
+*.ckpt
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Ignore local secret files
+secrets.json
+
+# Optional: keep examples and docs tracked
+# !examples/
