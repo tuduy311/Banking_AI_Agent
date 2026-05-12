@@ -308,3 +308,5 @@ Invoke-RestMethod -Uri 'http://127.0.0.1:8000/v1/agent/respond' `
 - ✅ Configuration management (.env)
 - ✅ Comprehensive documentation (README + DEMO)
 
+## Link video demo:
+https://drive.google.com/drive/folders/1Sul56HsEZ2U6KnekCv0tfUPPjTE2N1gJ
