@@ -1,4 +1,5 @@
 from app.clients.ollama_client import OllamaClient
+from app.clients.grpc_intent_client import GrpcIntentClient
 from app.core.schemas import AgentResponse, CustomerRequest, NodeTrace
 from app.core.settings import settings
 from app.nodes.draft_node import DraftNode
@@ -11,6 +12,12 @@ from app.nodes.validation_node import ValidationNode
 
 class AgentOrchestrator:
     def __init__(self) -> None:
+        self.intent_client = GrpcIntentClient(
+            host=settings.intent_service_host,
+            port=settings.intent_service_port,
+            timeout=settings.intent_service_timeout,
+            model_id=settings.intent_model_id,
+        )
         self.intent_node = IntentNode(
             model_id=settings.intent_model_id,
             model_path=settings.intent_model_path,
@@ -34,7 +41,12 @@ class AgentOrchestrator:
     def run(self, request: CustomerRequest) -> AgentResponse:
         trace = []
 
-        intent = self.intent_node.run(request.message)
+        try:
+            intent = self.intent_client.predict(request.message)
+        except Exception:
+            if not settings.enable_local_intent_fallback:
+                raise
+            intent = self.intent_node.run(request.message)
         trace.append(NodeTrace(node_name="intent_node", output=intent.model_dump()))
 
         priority = self.priority_node.run(request.message)

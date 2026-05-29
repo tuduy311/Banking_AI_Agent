@@ -1,0 +1,16 @@
+**
+!app/**
+!backend/Dockerfile
+!backend/requirements.txt
+!frontend/**
+!frontend/Dockerfile
+!frontend/requirements.txt
+!intent_service/**
+!intent_service/Dockerfile
+!intent_service/Makefile
+!intent_service/requirements.txt
+!intent_service/intent_service.proto
+!run.py
+!requirements.txt
+!docker-compose.yml
+!README.md

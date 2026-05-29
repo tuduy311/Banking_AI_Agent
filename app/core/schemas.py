@@ -1,7 +1,7 @@
 from enum import Enum
 from typing import List, Optional
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, ConfigDict, Field
 
 
 class PriorityLevel(str, Enum):
@@ -22,6 +22,8 @@ class CustomerRequest(BaseModel):
 
 
 class IntentResult(BaseModel):
+    model_config = ConfigDict(protected_namespaces=())
+
     intent: str
     confidence: float
     model_id: str
@@ -71,3 +73,18 @@ class AgentResponse(BaseModel):
     validation: ValidationResult
     routing: RoutingResult
     trace: List[NodeTrace]
+
+
+class SystemConfig(BaseModel):
+    app_name: str
+    app_version: str
+    intent_service_host: str
+    intent_service_port: int
+    intent_service_timeout: float
+    ollama_base_url: str
+    generation_model: str
+    intent_model_id: str
+    intent_model_path: str
+    intent_min_confidence: float
+    enable_llm_drafting: bool
+    enable_local_intent_fallback: bool
